@@ -1,0 +1,16 @@
+[project]
+name = "uncensored-model"
+version = "0.1.0"
+description = "Qwen3.6 GPU Chat UI with Gradio, file uploads, and SQLite history"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "gradio>=4.0,<5",
+    "huggingface-hub>=0.23,<1.0",
+    "PyPDF2",
+]
+
+# llama-cpp-python is installed separately in setup.sh (CUDA build flags).
+
+[tool.uv]
+package = false

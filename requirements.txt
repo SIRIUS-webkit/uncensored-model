@@ -1,0 +1,5 @@
+# Legacy pip list — prefer: uv sync
+# Regenerate with: uv export --no-hashes -o requirements.txt
+gradio>=4.0,<5
+huggingface-hub
+PyPDF2
