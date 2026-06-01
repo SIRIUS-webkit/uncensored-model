@@ -30,9 +30,7 @@ echo "════════════════════════�
 uv sync
 
 echo ""
-echo "  Installing llama-cpp-python (CUDA)..."
-CMAKE_ARGS="-DGGML_CUDA=on" uv pip install llama-cpp-python \
-    --upgrade --force-reinstall --no-cache-dir
+bash scripts/install_llama_cpp.sh
 
 echo ""
 echo "══════════════════════════════════════"

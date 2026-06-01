@@ -64,6 +64,29 @@ Or: `uv run python app.py` after the same install steps.
 | `DB_PATH`       | `chat_history.db`| SQLite database path              |
 | `UPLOAD_DIR`    | `uploads/`       | Where uploaded files are stored   |
 
+## Troubleshooting `llama-cpp-python` on Vast
+
+If setup fails with **`CUDA::cublas` not found**, the template often has CUDA runtime but not full dev libraries. Re-run after pulling latest `setup.sh` — it tries **prebuilt cu124/cu125 wheels** first, then a source build with `libcublas-dev`.
+
+Manual retry on the instance:
+
+```bash
+bash scripts/install_llama_cpp.sh
+```
+
+For a specific GPU architecture (e.g. RTX 4090 = 8.9):
+
+```bash
+export CMAKE_CUDA_ARCHITECTURES=89
+bash scripts/install_llama_cpp.sh
+```
+
+Check GPU compute capability:
+
+```bash
+nvidia-smi --query-gpu=compute_cap --format=csv
+```
+
 ## Data Persistence
 
 All data lives in two places:
